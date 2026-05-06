@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WRTA – Professional Tax & Accountancy Services</title>
+  <meta name="description" content="Your Trusted Partner in Tax & Financial Solutions. WRTA Professional Tax and Accountancy Services."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:        #0e1f33;
+      --navy-mid:    #142840;
+      --navy-light:  #1a3352;
+      --gold-dark:   #906821;
+      --gold:        #d6b459;
+      --gold-light:  #e8cc80;
+      --gold-glow:   rgba(214,180,89,0.18);
+      --white:       #ffffff;
+      --off-white:   #faf8f3;
+      --cream:       #f5f0e8;
+      --text-dark:   #0e1f33;
+      --text-muted:  #5a6e82;
+      --text-light:  rgba(255,255,255,0.72);
+      --border:      rgba(214,180,89,0.2);
+      --shadow-gold: 0 8px 40px rgba(144,104,33,0.25);
+      --shadow-navy: 0 8px 40px rgba(14,31,51,0.3);
+      --radius:      14px;
+      --radius-sm:   8px;
+      --tr:          0.4s cubic-bezier(0.23,1,0.32,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--text-dark); overflow-x: hidden; cursor: none; }
+
+    /* Cursor */
+    .cursor { position: fixed; pointer-events: none; z-index: 9999; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; transform: translate(-50%,-50%); transition: width .2s, height .2s; mix-blend-mode: difference; }
+    .cursor-ring { position: fixed; pointer-events: none; z-index: 9998; width: 36px; height: 36px; border: 1.5px solid var(--gold); border-radius: 50%; transform: translate(-50%,-50%); opacity: .5; }
+    @media (hover:none) { .cursor,.cursor-ring{display:none} body{cursor:auto} }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{width:5px} ::-webkit-scrollbar-track{background:var(--navy)} ::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:10px}
+
+    /* ── NAV ── */
+    nav { position:fixed; top:0; width:100%; z-index:1000; padding:0 6%; display:flex; align-items:center; justify-content:space-between; height:76px; transition:all .5s ease; }
+    nav::before { content:''; position:absolute; inset:0; background:rgba(14,31,51,0); backdrop-filter:blur(0); transition:all .5s ease; z-index:-1; }
+    nav.scrolled::before { background:rgba(14,31,51,0.96); backdrop-filter:blur(16px); box-shadow:0 1px 0 rgba(214,180,89,.15),0 4px 30px rgba(0,0,0,.4); }
+    nav.scrolled { height:64px; }
+    .nav-logo { text-decoration:none; display:flex; align-items:center; gap:13px; }
+    .nav-emblem { position:relative; width:46px; height:46px; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-weight:700; font-size:16px; color:var(--navy); box-shadow:0 4px 16px rgba(144,104,33,.45); flex-shrink:0; }
+    .nav-emblem::after { content:''; position:absolute; inset:-2px; border-radius:14px; border:1px solid rgba(214,180,89,.4); }
+    .nav-words .brand { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:20px; color:var(--gold); letter-spacing:3px; line-height:1.1; }
+    .nav-words .sub { font-size:9.5px; color:rgba(255,255,255,.5); letter-spacing:2px; text-transform:uppercase; }
+    .nav-menu { display:flex; list-style:none; align-items:center; gap:4px; }
+    .nav-menu a { text-decoration:none; color:rgba(255,255,255,.8); font-size:13px; font-weight:500; padding:7px 15px; border-radius:6px; letter-spacing:.5px; transition:var(--tr); position:relative; }
+    .nav-menu a::after { content:''; position:absolute; bottom:4px; left:50%; right:50%; height:1.5px; background:var(--gold); transition:all .3s; }
+    .nav-menu a:hover { color:var(--gold); }
+    .nav-menu a:hover::after { left:15%; right:15%; }
+    .nav-cta { background:linear-gradient(135deg,var(--gold-dark),var(--gold)) !important; color:var(--navy) !important; font-weight:600 !important; padding:9px 22px !important; border-radius:var(--radius-sm) !important; box-shadow:0 4px 18px rgba(144,104,33,.35); }
+    .nav-cta::after { display:none !important; }
+    .nav-cta:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(144,104,33,.5) !important; color:var(--navy) !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; z-index:10; }
+    .hamburger span { width:24px; height:2px; background:var(--gold); border-radius:2px; transition:all .3s; display:block; }
+    .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .hamburger.open span:nth-child(2){opacity:0}
+    .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+    /* ── HERO ── */
+    .hero { min-height:100vh; background:var(--navy); display:flex; align-items:center; position:relative; overflow:hidden; padding:120px 6% 80px; }
+    .hero-bg { position:absolute; inset:0; overflow:hidden; }
+    .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(214,180,89,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(214,180,89,.04) 1px,transparent 1px); background-size:60px 60px; }
+    .orb { position:absolute; border-radius:50%; filter:blur(80px); opacity:.35; animation:pulse 8s ease-in-out infinite; }
+    .orb1 { width:500px; height:500px; background:radial-gradient(circle,rgba(144,104,33,.6),transparent 70%); top:-100px; right:-100px; }
+    .orb2 { width:350px; height:350px; background:radial-gradient(circle,rgba(214,180,89,.3),transparent 70%); bottom:-80px; left:10%; animation-delay:3s; }
+    .orb3 { width:250px; height:250px; background:radial-gradient(circle,rgba(26,51,82,.8),transparent 70%); top:40%; left:40%; animation-delay:5s; }
+    @keyframes pulse { 0%,100%{transform:scale(1) translate(0,0)} 50%{transform:scale(1.08) translate(10px,-10px)} }
+    .vline { position:absolute; top:0; right:28%; width:1px; height:100%; background:linear-gradient(to bottom,transparent,rgba(214,180,89,.18) 30%,rgba(214,180,89,.18) 70%,transparent); }
+    .hero-inner { max-width:1280px; margin:0 auto; width:100%; display:grid; grid-template-columns:1.1fr 0.9fr; gap:80px; align-items:center; position:relative; z-index:2; }
+
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(214,180,89,.35); background:rgba(214,180,89,.07); padding:7px 18px; border-radius:30px; margin-bottom:28px; backdrop-filter:blur(6px); }
+    .eyebrow-dot { width:7px; height:7px; background:var(--gold); border-radius:50%; animation:blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .eyebrow span { font-size:11px; color:var(--gold); letter-spacing:2.5px; text-transform:uppercase; font-weight:600; }
+    .hero-h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,5.5vw,70px); font-weight:700; color:var(--white); line-height:1.1; margin-bottom:10px; }
+    .hero-h1 .gld { color:var(--gold); font-style:italic; }
+    .hero-sub { font-family:'Cormorant Garamond',serif; font-size:clamp(16px,2vw,24px); color:rgba(255,255,255,.58); font-style:italic; margin-bottom:22px; }
+    .rule { width:0; height:2px; margin-bottom:26px; background:linear-gradient(90deg,var(--gold),var(--gold-light),transparent); border-radius:2px; animation:expand 1.2s .5s ease forwards; }
+    @keyframes expand{to{width:80px}}
+    .hero-desc { color:rgba(255,255,255,.65); font-size:16px; line-height:1.85; margin-bottom:38px; max-width:500px; font-weight:300; }
+    .hero-btns { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:52px; }
+    .btn-gold { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,var(--gold-dark),var(--gold) 60%,var(--gold-light)); color:var(--navy); font-weight:600; font-size:14px; letter-spacing:.5px; padding:14px 32px; border-radius:var(--radius-sm); text-decoration:none; border:none; cursor:pointer; transition:var(--tr); box-shadow:0 6px 24px rgba(144,104,33,.4); position:relative; overflow:hidden; }
+    .btn-gold::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(255,255,255,.18),transparent); opacity:0; transition:opacity .3s; }
+    .btn-gold:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(144,104,33,.55); }
+    .btn-gold:hover::before { opacity:1; }
+    .btn-ghost { display:inline-flex; align-items:center; gap:8px; background:transparent; color:rgba(255,255,255,.85); border:1.5px solid rgba(255,255,255,.25); font-weight:500; font-size:14px; padding:13px 30px; border-radius:var(--radius-sm); text-decoration:none; cursor:pointer; transition:var(--tr); }
+    .btn-ghost:hover { border-color:var(--gold); color:var(--gold); transform:translateY(-3px); }
+    .hero-stats { display:flex; border:1px solid rgba(214,180,89,.15); border-radius:var(--radius); overflow:hidden; background:rgba(255,255,255,.03); backdrop-filter:blur(8px); }
+    .hstat { flex:1; padding:20px 16px; text-align:center; border-right:1px solid rgba(214,180,89,.12); transition:background .3s; }
+    .hstat:last-child{border-right:none}
+    .hstat:hover{background:rgba(214,180,89,.06)}
+    .hstat-n { font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:700; color:var(--gold); line-height:1; }
+    .hstat-l { font-size:10.5px; color:rgba(255,255,255,.5); letter-spacing:1.5px; text-transform:uppercase; margin-top:5px; }
+
+    /* Hero Card */
+    .hero-card-wrap { position:relative; }
+    .hcard { background:rgba(255,255,255,.04); border:1px solid rgba(214,180,89,.22); border-radius:20px; padding:40px 36px; backdrop-filter:blur(20px); box-shadow:0 32px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08); animation:float 6s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .hcard-head { display:flex; align-items:center; gap:12px; margin-bottom:28px; padding-bottom:20px; border-bottom:1px solid rgba(214,180,89,.15); }
+    .hcard-ico { width:48px; height:48px; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+    .hcard-head-text strong { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--gold); display:block; }
+    .hcard-head-text span { font-size:12px; color:rgba(255,255,255,.5); }
+    .srow { display:flex; align-items:center; gap:14px; padding:13px 8px; border-bottom:1px solid rgba(255,255,255,.05); transition:all .25s; border-radius:8px; cursor:default; }
+    .srow:last-of-type{border-bottom:none}
+    .srow:hover { background:rgba(214,180,89,.06); }
+    .srow-dot { width:32px; height:32px; flex-shrink:0; border-radius:8px; background:rgba(144,104,33,.25); display:flex; align-items:center; justify-content:center; font-size:14px; transition:background .3s; }
+    .srow:hover .srow-dot { background:var(--gold-dark); }
+    .srow-lbl { flex:1; font-size:14px; color:rgba(255,255,255,.82); }
+    .srow-arr { font-size:12px; color:var(--gold); opacity:0; transition:opacity .2s; }
+    .srow:hover .srow-arr { opacity:1; }
+    .hcard-badge { margin-top:24px; padding:14px 18px; background:linear-gradient(135deg,rgba(144,104,33,.2),rgba(214,180,89,.1)); border:1px solid rgba(214,180,89,.3); border-radius:10px; display:flex; align-items:center; gap:12px; }
+    .hcard-badge-ico { font-size:22px; }
+    .hcard-badge-txt { font-size:13px; color:rgba(255,255,255,.75); line-height:1.5; }
+    .hcard-badge-txt strong { color:var(--gold-light); display:block; margin-bottom:2px; font-size:14px; }
+    .spin-badge { position:absolute; top:-20px; right:-20px; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); border-radius:50%; width:90px; height:90px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:var(--shadow-gold); animation:spin 20s linear infinite; }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .spin-inner { animation:spin 20s linear infinite reverse; text-align:center; }
+    .spin-n { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; color:var(--navy); line-height:1; }
+    .spin-t { font-size:8px; font-weight:700; color:var(--navy); letter-spacing:1px; text-transform:uppercase; }
+
+    /* ── TICKER ── */
+    .ticker { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); padding:14px 0; overflow:hidden; white-space:nowrap; }
+    .ticker-inner { display:inline-flex; animation:tick 30s linear infinite; }
+    @keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+    .tick-item { display:inline-flex; align-items:center; gap:12px; font-size:13px; font-weight:600; color:var(--navy); letter-spacing:1px; text-transform:uppercase; padding:0 40px; }
+    .tick-dot { width:5px; height:5px; background:var(--navy); border-radius:50%; opacity:.5; }
+
+    /* ── COMMONS ── */
+    section { padding:110px 6%; }
+    .inner { max-width:1280px; margin:0 auto; }
+    .stag { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--gold-dark); margin-bottom:14px; }
+    .stag::before { content:''; width:28px; height:1.5px; background:var(--gold-dark); }
+    .stag-l { color:var(--gold); }
+    .stag-l::before { background:var(--gold); }
+    .sh2 { font-family:'Cormorant Garamond',serif; font-size:clamp(32px,4.5vw,54px); font-weight:700; line-height:1.15; color:var(--navy); margin-bottom:18px; }
+    .sh2 .it { font-style:italic; color:var(--gold-dark); }
+    .sh2-l { color:var(--white); }
+    .sh2-l .it { color:var(--gold); }
+    .sp { font-size:16px; color:var(--text-muted); line-height:1.85; max-width:580px; font-weight:300; }
+    .sp-l { color:rgba(255,255,255,.6); }
+    .reveal { opacity:0; transform:translateY(40px); transition:opacity .8s ease,transform .8s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-l { opacity:0; transform:translateX(-50px); transition:opacity .8s ease,transform .8s ease; }
+    .reveal-l.visible { opacity:1; transform:translateX(0); }
+    .reveal-r { opacity:0; transform:translateX(50px); transition:opacity .8s ease,transform .8s ease; }
+    .reveal-r.visible { opacity:1; transform:translateX(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+    /* ── ABOUT ── */
+    .about { background:var(--off-white); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:90px; align-items:center; }
+    .about-vis { position:relative; }
+    .about-panel { background:var(--navy); border-radius:20px; padding:52px 44px; position:relative; overflow:hidden; box-shadow:var(--shadow-navy); }
+    .about-panel::before { content:''; position:absolute; top:-60px; right:-60px; width:220px; height:220px; background:radial-gradient(circle,rgba(144,104,33,.25),transparent 70%); border-radius:50%; }
+    .about-panel::after { content:'"'; position:absolute; bottom:-10px; left:20px; font-family:'Cormorant Garamond',serif; font-size:180px; color:rgba(214,180,89,.07); line-height:1; pointer-events:none; }
+    .panel-tag { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:18px; }
+    .panel-q { font-family:'Cormorant Garamond',serif; font-size:24px; font-style:italic; color:rgba(255,255,255,.85); line-height:1.6; margin-bottom:24px; position:relative; z-index:1; }
+    .panel-p { font-size:14px; color:rgba(255,255,255,.6); line-height:1.85; position:relative; z-index:1; }
+    .about-nums { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
+    .anum { background:rgba(214,180,89,.07); border:1px solid rgba(214,180,89,.18); border-radius:var(--radius-sm); padding:20px 18px; text-align:center; transition:var(--tr); position:relative; z-index:1; }
+    .anum:hover { background:rgba(214,180,89,.14); transform:translateY(-3px); }
+    .anum-n { font-family:'Cormorant Garamond',serif; font-size:36px; font-weight:700; color:var(--gold); line-height:1; }
+    .anum-l { font-size:11px; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:1.5px; margin-top:4px; }
+    .corner-card { position:absolute; bottom:-28px; right:-28px; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); border-radius:14px; padding:24px 22px; box-shadow:var(--shadow-gold); text-align:center; width:160px; }
+    .corner-n { font-family:'Cormorant Garamond',serif; font-size:44px; font-weight:700; color:var(--navy); line-height:1; }
+    .corner-t { font-size:10px; font-weight:700; color:var(--navy); text-transform:uppercase; letter-spacing:1.5px; margin-top:4px; }
+    .about-body { color:var(--text-muted); font-size:15.5px; line-height:1.9; margin-bottom:36px; font-weight:300; }
+    .pillars { display:flex; flex-direction:column; gap:18px; }
+    .pill { display:flex; gap:18px; align-items:flex-start; padding:20px 22px; border-radius:var(--radius-sm); border:1px solid transparent; transition:var(--tr); }
+    .pill:hover { background:var(--white); border-color:rgba(144,104,33,.2); box-shadow:0 8px 30px rgba(14,31,51,.08); transform:translateX(6px); }
+    .pill-ico { width:44px; height:44px; flex-shrink:0; background:linear-gradient(135deg,var(--navy),var(--navy-light)); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:18px; transition:var(--tr); }
+    .pill:hover .pill-ico { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); }
+    .pill-txt strong { display:block; font-size:15px; color:var(--navy); margin-bottom:4px; font-weight:600; }
+    .pill-txt span { font-size:13.5px; color:var(--text-muted); line-height:1.6; }
+
+    /* ── SERVICES ── */
+    .services { background:var(--cream); }
+    .svc-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px; flex-wrap:wrap; gap:24px; }
+    .svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .scard { background:var(--white); border-radius:var(--radius); padding:36px 30px; border:1px solid rgba(14,31,51,.08); position:relative; overflow:hidden; transition:var(--tr); }
+    .scard::before { content:''; position:absolute; bottom:0; left:0; width:100%; height:3px; background:linear-gradient(90deg,var(--gold-dark),var(--gold)); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+    .scard::after { content:attr(data-n); position:absolute; top:20px; right:24px; font-family:'Cormorant Garamond',serif; font-size:64px; font-weight:700; color:rgba(14,31,51,.04); line-height:1; transition:color .4s; }
+    .scard:hover { transform:translateY(-8px); box-shadow:0 24px 60px rgba(14,31,51,.13); border-color:transparent; }
+    .scard:hover::before { transform:scaleX(1); }
+    .scard:hover::after { color:rgba(144,104,33,.07); }
+    .scard-ico { width:58px; height:58px; margin-bottom:22px; background:linear-gradient(135deg,rgba(14,31,51,.06),rgba(14,31,51,.03)); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; transition:var(--tr); border:1px solid rgba(14,31,51,.06); }
+    .scard:hover .scard-ico { background:linear-gradient(135deg,var(--navy),var(--navy-light)); border-color:transparent; box-shadow:0 8px 24px rgba(14,31,51,.25); }
+    .scard h3 { font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:700; color:var(--navy); margin-bottom:12px; }
+    .scard p { font-size:14px; color:var(--text-muted); line-height:1.8; margin-bottom:22px; font-weight:300; }
+    .scard-lnk { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--gold-dark); text-decoration:none; transition:gap .25s; }
+    .scard-lnk:hover { gap:12px; }
+
+    /* ── WHY ── */
+    .why { background:var(--navy); position:relative; overflow:hidden; }
+    .why::before,.why::after { content:''; position:absolute; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .why::before{top:0} .why::after{bottom:0}
+    .why-pattern { position:absolute; inset:0; background-image:radial-gradient(rgba(214,180,89,.06) 1px,transparent 1px); background-size:40px 40px; }
+    .why-inner { position:relative; z-index:1; }
+    .why-head { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; margin-bottom:70px; }
+    .why-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+    .wcard { background:rgba(255,255,255,.03); border:1px solid rgba(214,180,89,.14); border-radius:var(--radius); padding:34px 26px; text-align:center; transition:var(--tr); position:relative; overflow:hidden; }
+    .wcard::before { content:''; position:absolute; top:0; left:50%; right:50%; height:2px; background:linear-gradient(90deg,var(--gold-dark),var(--gold)); transition:all .4s; }
+    .wcard:hover { background:rgba(214,180,89,.07); border-color:rgba(214,180,89,.3); transform:translateY(-6px); }
+    .wcard:hover::before { left:15%; right:15%; }
+    .wcard-ico { font-size:36px; margin-bottom:18px; }
+    .wcard h4 { font-family:'Cormorant Garamond',serif; font-size:19px; color:var(--gold); margin-bottom:10px; font-weight:700; }
+    .wcard p { font-size:13.5px; color:rgba(255,255,255,.55); line-height:1.75; font-weight:300; }
+
+    /* ── PROCESS ── */
+    .process { background:var(--off-white); }
+    .psteps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:70px; position:relative; }
+    .pconn { position:absolute; top:45px; left:calc(12.5% + 20px); right:calc(12.5% + 20px); height:2px; z-index:0; background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark)); }
+    .pconn::after { content:''; position:absolute; inset:-2px; background:inherit; opacity:.3; filter:blur(4px); }
+    .pstep { text-align:center; padding:0 20px; position:relative; z-index:1; }
+    .pcirc { width:90px; height:90px; margin:0 auto 24px; background:var(--white); border:2.5px solid var(--gold-dark); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:700; color:var(--gold-dark); box-shadow:0 8px 30px rgba(14,31,51,.1),0 0 0 8px var(--off-white); transition:var(--tr); }
+    .pstep:hover .pcirc { background:linear-gradient(135deg,var(--navy),var(--navy-light)); color:var(--gold); border-color:transparent; box-shadow:0 12px 40px rgba(14,31,51,.25),0 0 0 8px var(--off-white); transform:scale(1.08); }
+    .pstep h4 { font-family:'Cormorant Garamond',serif; font-size:19px; color:var(--navy); font-weight:700; margin-bottom:10px; }
+    .pstep p { font-size:13.5px; color:var(--text-muted); line-height:1.7; font-weight:300; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background:var(--navy); position:relative; overflow:hidden; }
+    .testimonials::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .t-bg { position:absolute; inset:0; background-image:radial-gradient(rgba(214,180,89,.04) 1px,transparent 1px); background-size:48px 48px; }
+    .t-inner { position:relative; z-index:1; }
+    .tgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
+    .tcard { background:rgba(255,255,255,.04); border:1px solid rgba(214,180,89,.14); border-radius:var(--radius); padding:34px; transition:var(--tr); position:relative; }
+    .tcard:hover { background:rgba(255,255,255,.07); border-color:rgba(214,180,89,.32); transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.35); }
+    .tcard-q { position:absolute; top:20px; right:26px; font-family:'Cormorant Garamond',serif; font-size:90px; line-height:1; color:rgba(214,180,89,.12); pointer-events:none; }
+    .tcard-stars { color:var(--gold); font-size:15px; margin-bottom:16px; letter-spacing:2px; }
+    .tcard-txt { font-size:14.5px; color:rgba(255,255,255,.7); line-height:1.85; margin-bottom:24px; font-style:italic; font-weight:300; }
+    .tcard-auth { display:flex; align-items:center; gap:13px; }
+    .tcard-av { width:46px; height:46px; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:700; color:var(--navy); flex-shrink:0; }
+    .tcard-at strong { display:block; color:var(--white); font-size:14px; margin-bottom:2px; }
+    .tcard-at span { font-size:12px; color:rgba(255,255,255,.45); }
+
+    /* ── CTA BAND ── */
+    .cta-band { background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light)); padding:80px 6%; text-align:center; position:relative; overflow:hidden; }
+    .cta-band::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(14,31,51,.08) 1px,transparent 1px); background-size:28px 28px; }
+    .cta-in { position:relative; z-index:1; max-width:720px; margin:0 auto; }
+    .cta-in h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(28px,4vw,48px); font-weight:700; color:var(--navy); margin-bottom:14px; }
+    .cta-in p { font-size:16px; color:rgba(14,31,51,.7); margin-bottom:36px; font-weight:300; }
+    .btn-dark { display:inline-flex; align-items:center; gap:8px; background:var(--navy); color:var(--gold); font-weight:600; font-size:14px; letter-spacing:.5px; padding:15px 38px; border-radius:var(--radius-sm); text-decoration:none; transition:var(--tr); box-shadow:0 6px 24px rgba(14,31,51,.3); }
+    .btn-dark:hover { background:var(--navy-light); transform:translateY(-3px); box-shadow:0 12px 40px rgba(14,31,51,.4); color:var(--gold-light); }
+
+    /* ── CONTACT ── */
+    .contact { background:var(--off-white); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:80px; }
+    .cinfo-head { margin-bottom:44px; }
+    .citems { display:flex; flex-direction:column; gap:22px; }
+    .citem { display:flex; gap:18px; align-items:flex-start; padding:20px 22px; border-radius:var(--radius-sm); background:var(--white); border:1px solid rgba(14,31,51,.07); transition:var(--tr); }
+    .citem:hover { border-color:rgba(144,104,33,.3); box-shadow:0 8px 30px rgba(14,31,51,.08); transform:translateX(6px); }
+    .citem-ico { width:50px; height:50px; flex-shrink:0; background:linear-gradient(135deg,var(--navy),var(--navy-light)); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; transition:var(--tr); }
+    .citem:hover .citem-ico { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); }
+    .citem-txt strong { display:block; font-size:13px; color:var(--navy); font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; }
+    .citem-txt a,.citem-txt span { font-size:14.5px; color:var(--text-muted); text-decoration:none; transition:color .2s; }
+    .citem-txt a:hover { color:var(--gold-dark); }
+    .cform-card { background:var(--white); border-radius:20px; padding:48px 44px; border:1px solid rgba(14,31,51,.08); box-shadow:0 20px 60px rgba(14,31,51,.08); }
+    .cform-card h3 { font-family:'Cormorant Garamond',serif; font-size:30px; color:var(--navy); margin-bottom:32px; font-weight:700; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .fg { margin-bottom:20px; }
+    .fg label { display:block; font-size:11.5px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--navy); margin-bottom:9px; opacity:.7; }
+    .fg input,.fg select,.fg textarea { width:100%; padding:13px 16px; border:1.5px solid rgba(14,31,51,.12); border-radius:var(--radius-sm); font-family:'DM Sans',sans-serif; font-size:14.5px; color:var(--navy); background:var(--off-white); outline:none; transition:border-color .3s,box-shadow .3s,background .3s; }
+    .fg input:focus,.fg select:focus,.fg textarea:focus { border-color:var(--gold-dark); background:var(--white); box-shadow:0 0 0 4px rgba(144,104,33,.08); }
+    .fg textarea { resize:vertical; min-height:120px; }
+    .fg select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23906821' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; background-color:var(--off-white); padding-right:40px; }
+    .form-btn { width:100%; padding:15px; background:linear-gradient(135deg,var(--navy),var(--navy-light)); color:var(--gold); font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; letter-spacing:1px; text-transform:uppercase; border:none; border-radius:var(--radius-sm); cursor:pointer; transition:var(--tr); position:relative; overflow:hidden; }
+    .form-btn::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); opacity:0; transition:opacity .4s; }
+    .form-btn:hover::before { opacity:1; }
+    .form-btn:hover { color:var(--navy); transform:translateY(-2px); box-shadow:var(--shadow-gold); }
+    .form-btn-txt { position:relative; z-index:1; }
+    .form-ok { display:none; text-align:center; padding:20px; color:var(--gold-dark); font-weight:600; font-size:16px; }
+
+    /* ── FOOTER ── */
+    footer { background:var(--navy); border-top:1px solid rgba(214,180,89,.15); padding:80px 6% 36px; }
+    .fg-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr 1.2fr; gap:60px; margin-bottom:60px; }
+    .fb-name { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:700; color:var(--gold); letter-spacing:4px; margin-bottom:4px; }
+    .fb-tag { font-size:10px; color:rgba(255,255,255,.4); letter-spacing:2.5px; text-transform:uppercase; margin-bottom:18px; }
+    .fb-desc { font-size:13.5px; color:rgba(255,255,255,.5); line-height:1.85; margin-bottom:28px; font-weight:300; }
+    .socials { display:flex; gap:10px; }
+    .sbtn { width:40px; height:40px; background:rgba(255,255,255,.05); border:1px solid rgba(214,180,89,.18); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:16px; text-decoration:none; color:rgba(255,255,255,.6); transition:var(--tr); }
+    .sbtn:hover { background:linear-gradient(135deg,var(--gold-dark),var(--gold)); border-color:transparent; transform:translateY(-3px); color:var(--navy); }
+    .fcol h5 { font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--gold); font-weight:700; margin-bottom:22px; }
+    .fcol ul { list-style:none; }
+    .fcol li { margin-bottom:11px; }
+    .fcol a { font-size:13.5px; color:rgba(255,255,255,.5); text-decoration:none; transition:all .25s; display:inline-block; font-weight:300; }
+    .fcol a:hover { color:var(--gold); transform:translateX(5px); }
+    .fbot { max-width:1280px; margin:0 auto; border-top:1px solid rgba(255,255,255,.07); padding-top:30px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .fbot p { font-size:12.5px; color:rgba(255,255,255,.35); }
+    .fbot a { color:var(--gold); text-decoration:none; }
+    .fcredit { font-size:12px; color:rgba(255,255,255,.25); display:flex; align-items:center; gap:6px; }
+    .fcredit span { color:var(--gold-dark); }
+
+    /* ── SCROLL TOP ── */
+    .stbtn { position:fixed; bottom:32px; right:32px; z-index:999; width:48px; height:48px; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); border-radius:12px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:20px; color:var(--navy); box-shadow:var(--shadow-gold); opacity:0; transform:translateY(20px) scale(.8); transition:var(--tr); border:none; }
+    .stbtn.show { opacity:1; transform:translateY(0) scale(1); }
+    .stbtn:hover { transform:translateY(-4px) scale(1.05); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1100px){
+      .svc-grid{grid-template-columns:repeat(2,1fr)}
+      .why-grid{grid-template-columns:repeat(2,1fr)}
+      .fg-grid{grid-template-columns:1fr 1fr;gap:40px}
+    }
+    @media(max-width:900px){
+      .hero-inner{grid-template-columns:1fr;gap:50px}
+      .spin-badge{display:none}
+      .about-grid{grid-template-columns:1fr;gap:50px}
+      .corner-card{position:relative;bottom:auto;right:auto;width:100%;margin-top:20px;border-radius:14px}
+      .why-head{grid-template-columns:1fr}
+      .psteps{grid-template-columns:1fr 1fr;gap:40px}
+      .pconn{display:none}
+      .tgrid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .fg-grid{grid-template-columns:1fr}
+      .fbot{flex-direction:column;text-align:center}
+    }
+    @media(max-width:768px){
+      section{padding:80px 5%}
+      .hero{padding:100px 5% 60px}
+      .svc-grid{grid-template-columns:1fr}
+      .why-grid{grid-template-columns:1fr}
+      .nav-menu{display:none;position:fixed;top:64px;left:0;width:100%;background:rgba(14,31,51,.98);backdrop-filter:blur(20px);flex-direction:column;padding:24px 5%;gap:4px;border-top:1px solid rgba(214,180,89,.2)}
+      .nav-menu.open{display:flex}
+      .nav-menu a{width:100%;padding:12px 16px;border-radius:var(--radius-sm)}
+      .hamburger{display:flex}
+      .form-row{grid-template-columns:1fr}
+      .cform-card{padding:30px 24px}
+      .about-nums{grid-template-columns:1fr 1fr}
+      .hero-stats{flex-direction:column}
+      .hstat{border-right:none;border-bottom:1px solid rgba(214,180,89,.12)}
+      .hstat:last-child{border-bottom:none}
+      .psteps{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curR"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#home" class="nav-logo">
+      <div class="nav-emblem">WRTA</div>
+      <div class="nav-words"><div class="brand">WRTA</div><div class="sub">Professional Tax & Accountancy</div></div>
+    </a>
+    <ul class="nav-menu" id="nm">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact" class="nav-cta">Get Consultation</a></li>
+    </ul>
+    <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+      <div class="vline"></div>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow reveal"><div class="eyebrow-dot"></div><span>Trusted Since 2014 · FBR Registered</span></div>
+        <h1 class="hero-h1 reveal d1">Your Trusted Partner<br>in <span class="gld">Tax &<br>Financial</span> Solutions</h1>
+        <p class="hero-sub reveal d2">WRTA Professional Tax & Accountancy Services</p>
+        <div class="rule reveal d2"></div>
+        <p class="hero-desc reveal d3">Comprehensive tax consulting, accounting, and financial advisory services delivered with precision, integrity, and deep expertise. We protect your finances and power your growth.</p>
+        <div class="hero-btns reveal d4">
+          <a href="#contact" class="btn-gold">Get Free Consultation →</a>
+          <a href="#services" class="btn-ghost">Our Services</a>
+        </div>
+        <div class="hero-stats reveal d4">
+          <div class="hstat"><div class="hstat-n" data-count="500" data-sfx="+">500+</div><div class="hstat-l">Happy Clients</div></div>
+          <div class="hstat"><div class="hstat-n" data-count="10" data-sfx="+">10+</div><div class="hstat-l">Years Experience</div></div>
+          <div class="hstat"><div class="hstat-n" data-count="100" data-sfx="%">100%</div><div class="hstat-l">Compliance Rate</div></div>
+        </div>
+      </div>
+      <div class="hero-card-wrap reveal reveal-r">
+        <div class="spin-badge"><div class="spin-inner"><div class="spin-n">FBR</div><div class="spin-t">Registered</div></div></div>
+        <div class="hcard">
+          <div class="hcard-head">
+            <div class="hcard-ico">⚖️</div>
+            <div class="hcard-head-text"><strong>Our Core Services</strong><span>Professional financial solutions</span></div>
+          </div>
+          <div class="srow"><div class="srow-dot">📊</div><div class="srow-lbl">Tax Filing & Returns</div><div class="srow-arr">→</div></div>
+          <div class="srow"><div class="srow-dot">📚</div><div class="srow-lbl">Accounting & Bookkeeping</div><div class="srow-arr">→</div></div>
+          <div class="srow"><div class="srow-dot">🏛️</div><div class="srow-lbl">Business Registration</div><div class="srow-arr">→</div></div>
+          <div class="srow"><div class="srow-dot">📈</div><div class="srow-lbl">Financial Advisory</div><div class="srow-arr">→</div></div>
+          <div class="srow"><div class="srow-dot">🔍</div><div class="srow-lbl">Audit & Assurance</div><div class="srow-arr">→</div></div>
+          <div class="hcard-badge">
+            <div class="hcard-badge-ico">✉️</div>
+            <div class="hcard-badge-txt"><strong>wrtaprofessionaltax@gmail.com</strong>Get a free consultation today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="tick-item">Tax Filing <span class="tick-dot"></span></span><span class="tick-item">Bookkeeping <span class="tick-dot"></span></span><span class="tick-item">Business Registration <span class="tick-dot"></span></span><span class="tick-item">Financial Advisory <span class="tick-dot"></span></span><span class="tick-item">Audit Support <span class="tick-dot"></span></span><span class="tick-item">Tax Planning <span class="tick-dot"></span></span><span class="tick-item">FBR Compliance <span class="tick-dot"></span></span><span class="tick-item">Corporate Accounting <span class="tick-dot"></span></span>
+      <span class="tick-item">Tax Filing <span class="tick-dot"></span></span><span class="tick-item">Bookkeeping <span class="tick-dot"></span></span><span class="tick-item">Business Registration <span class="tick-dot"></span></span><span class="tick-item">Financial Advisory <span class="tick-dot"></span></span><span class="tick-item">Audit Support <span class="tick-dot"></span></span><span class="tick-item">Tax Planning <span class="tick-dot"></span></span><span class="tick-item">FBR Compliance <span class="tick-dot"></span></span><span class="tick-item">Corporate Accounting <span class="tick-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="inner">
+      <div class="about-grid">
+        <div class="about-vis reveal reveal-l">
+          <div class="about-panel">
+            <div class="panel-tag">Our Promise</div>
+            <p class="panel-q">"Financial clarity is not a luxury — it is the foundation of every successful business."</p>
+            <p class="panel-p">At WRTA, we transform complex financial matters into clear, actionable strategies. Our team brings qualifications, integrity, and a client-first mindset to every engagement — from simple tax returns to complex corporate restructuring.</p>
+            <div class="about-nums">
+              <div class="anum"><div class="anum-n" data-count="500" data-sfx="+">500+</div><div class="anum-l">Clients Served</div></div>
+              <div class="anum"><div class="anum-n" data-count="10" data-sfx="+">10+</div><div class="anum-l">Years Active</div></div>
+              <div class="anum"><div class="anum-n" data-count="100" data-sfx="%">100%</div><div class="anum-l">Compliance</div></div>
+              <div class="anum"><div class="anum-n" data-count="24" data-sfx="hr">24hr</div><div class="anum-l">Response Time</div></div>
+            </div>
+          </div>
+          <div class="corner-card"><div class="corner-n">10+</div><div class="corner-t">Years of Trusted Service</div></div>
+        </div>
+        <div class="reveal reveal-r">
+          <div class="stag">About WRTA</div>
+          <h2 class="sh2">Built on Expertise,<br>Driven by <span class="it">Trust</span></h2>
+          <p class="about-body">WRTA Professional Tax & Accountancy Services is a certified, FBR-registered firm serving individuals, freelancers, SMEs, and corporations across Pakistan. We combine deep technical expertise with a personal approach that treats your goals as our own.</p>
+          <div class="pillars">
+            <div class="pill"><div class="pill-ico">🎓</div><div class="pill-txt"><strong>Qualified & Certified Team</strong><span>Chartered accountants and tax specialists with years of verified field experience.</span></div></div>
+            <div class="pill"><div class="pill-ico">🏛️</div><div class="pill-txt"><strong>FBR Registered & Compliant</strong><span>Officially registered with Pakistan's Federal Board of Revenue — total legal assurance.</span></div></div>
+            <div class="pill"><div class="pill-ico">🤝</div><div class="pill-txt"><strong>Client-First Philosophy</strong><span>Transparent, honest communication and personalized attention for every client.</span></div></div>
+            <div class="pill"><div class="pill-ico">⚡</div><div class="pill-txt"><strong>Fast, Accurate Delivery</strong><span>Zero delays, zero errors — we honor deadlines and guarantee accuracy every time.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="inner">
+      <div class="svc-header">
+        <div><div class="stag reveal">What We Offer</div><h2 class="sh2 reveal d1">Comprehensive <span class="it">Financial<br>Services</span></h2></div>
+        <p class="sp reveal d2">From individual tax returns to complex corporate structures — precision and expertise at every level.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="scard reveal d1" data-n="01"><div class="scard-ico">📊</div><h3>Tax Filing & Returns</h3><p>Expert preparation and filing of income tax returns for individuals, salaried persons, businesses, and corporations. Full FBR compliance, maximum legal deductions.</p><a href="#contact" class="scard-lnk">Get Started →</a></div>
+        <div class="scard reveal d2" data-n="02"><div class="scard-ico">📚</div><h3>Accounting & Bookkeeping</h3><p>Professional management of your financial records, ledgers, and accounts. Accurate books so you can make confident, informed business decisions.</p><a href="#contact" class="scard-lnk">Get Started →</a></div>
+        <div class="scard reveal d3" data-n="03"><div class="scard-ico">🏛️</div><h3>Business Registration</h3><p>SECP incorporation, NTN and sales tax registration, and all legal compliance requirements. We handle every step of bringing your business to life.</p><a href="#contact" class="scard-lnk">Get Started →</a></div>
+        <div class="scard reveal d1" data-n="04"><div class="scard-ico">📈</div><h3>Financial Advisory</h3><p>Strategic financial planning, investment guidance, and cash flow management to grow your wealth and secure your financial future with clarity.</p><a href="#contact" class="scard-lnk">Get Started →</a></div>
+        <div class="scard reveal d2" data-n="05"><div class="scard-ico">🔍</div><h3>Audit & Assurance</h3><p>Comprehensive audit support: internal audits, external audit preparation, and FBR audit defense. We protect your interests at every stage.</p><a href="#contact" class="scard-lnk">Get Started →</a></div>
+        <div class="scard reveal d3" data-n="06"><div class="scard-ico">💡</div><h3>Tax Planning & Strategy</h3><p>Proactive strategies to legally minimize your tax burden, structure your business efficiently, and ensure long-term financial sustainability.</p><a href="#contact" class="scard-lnk">Get Started →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="why-pattern"></div>
+    <div class="inner why-inner">
+      <div class="why-head">
+        <div><div class="stag stag-l reveal">Why WRTA</div><h2 class="sh2 sh2-l reveal d1">Why Clients<br>Choose <span class="it">Us</span></h2></div>
+        <p class="sp sp-l reveal reveal-r">We deliver more than compliance — we deliver financial confidence, peace of mind, and long-term partnership you can count on year after year.</p>
+      </div>
+      <div class="why-grid">
+        <div class="wcard reveal d1"><div class="wcard-ico">🎯</div><h4>Pinpoint Accuracy</h4><p>Every figure, every filing, every report — verified, double-checked, and guaranteed to be accurate and fully compliant.</p></div>
+        <div class="wcard reveal d2"><div class="wcard-ico">🔒</div><h4>Full Confidentiality</h4><p>Your financial information is protected with strict confidentiality protocols and handled with absolute discretion.</p></div>
+        <div class="wcard reveal d3"><div class="wcard-ico">⚡</div><h4>Fast Turnaround</h4><p>We respect your time. Efficient, swift processing without ever compromising on quality or accuracy.</p></div>
+        <div class="wcard reveal d4"><div class="wcard-ico">🤝</div><h4>Dedicated Support</h4><p>A dedicated consultant who knows your case — available whenever you need guidance, answers, or updates.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="inner">
+      <div style="text-align:center">
+        <div class="stag reveal" style="justify-content:center">How It Works</div>
+        <h2 class="sh2 reveal d1" style="text-align:center">Our Simple <span class="it">4-Step</span> Process</h2>
+        <p class="sp reveal d2" style="margin:0 auto;text-align:center">Getting started with WRTA is effortless. Here's exactly how we work together.</p>
+      </div>
+      <div class="psteps">
+        <div class="pconn"></div>
+        <div class="pstep reveal d1"><div class="pcirc">1</div><h4>Free Consultation</h4><p>Reach out for a no-obligation consultation to discuss your financial needs and goals.</p></div>
+        <div class="pstep reveal d2"><div class="pcirc">2</div><h4>Document Review</h4><p>We carefully review your records and history to build a complete financial picture.</p></div>
+        <div class="pstep reveal d3"><div class="pcirc">3</div><h4>Strategy & Execution</h4><p>We prepare, file, and execute everything with precision using the optimal strategy.</p></div>
+        <div class="pstep reveal d4"><div class="pcirc">4</div><h4>Ongoing Partnership</h4><p>We remain by your side year-round for questions, updates, and continued support.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="t-bg"></div>
+    <div class="inner t-inner">
+      <div style="text-align:center">
+        <div class="stag stag-l reveal" style="justify-content:center">Client Voices</div>
+        <h2 class="sh2 sh2-l reveal d1" style="text-align:center">What Our <span class="it">Clients Say</span></h2>
+        <p class="sp sp-l reveal d2" style="margin:0 auto;text-align:center">Real feedback from real people who trust WRTA with their most important financial matters.</p>
+      </div>
+      <div class="tgrid">
+        <div class="tcard reveal d1"><div class="tcard-q">"</div><div class="tcard-stars">★★★★★</div><p class="tcard-txt">WRTA handled all my business tax filings with absolute professionalism. They found deductions I didn't even know I was entitled to. An incredibly trustworthy team — I wouldn't go anywhere else.</p><div class="tcard-auth"><div class="tcard-av">A</div><div class="tcard-at"><strong>Ahmed Raza</strong><span>Business Owner, Lahore</span></div></div></div>
+        <div class="tcard reveal d2"><div class="tcard-q">"</div><div class="tcard-stars">★★★★★</div><p class="tcard-txt">Very reliable and incredibly fast. They registered my company and completed all FBR formalities within days. The process was smooth, transparent, and stress-free from start to finish.</p><div class="tcard-auth"><div class="tcard-av">S</div><div class="tcard-at"><strong>Sara Malik</strong><span>Entrepreneur, Islamabad</span></div></div></div>
+        <div class="tcard reveal d3"><div class="tcard-q">"</div><div class="tcard-stars">★★★★★</div><p class="tcard-txt">As a freelancer, understanding taxes was a nightmare until WRTA. They explained everything clearly, filed my returns accurately, and gave me full confidence in my financial compliance.</p><div class="tcard-auth"><div class="tcard-av">U</div><div class="tcard-at"><strong>Usman Khan</strong><span>Freelance Consultant, Karachi</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div class="cta-in reveal">
+      <h2>Ready to Simplify Your Finances?</h2>
+      <p>Contact WRTA today. Our experts handle your financial compliance with precision, speed, and care.</p>
+      <a href="#contact" class="btn-dark">Book a Free Consultation →</a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="inner">
+      <div class="contact-grid">
+        <div>
+          <div class="cinfo-head">
+            <div class="stag reveal">Contact Us</div>
+            <h2 class="sh2 reveal d1">Let's Work<br><span class="it">Together</span></h2>
+            <p class="sp reveal d2">Have a question or ready to get started? Reach out — we typically respond within a few hours.</p>
+          </div>
+          <div class="citems">
+            <div class="citem reveal d1"><div class="citem-ico">📧</div><div class="citem-txt"><strong>Email Address</strong><a href="mailto:wrtaprofessionaltax@gmail.com">wrtaprofessionaltax@gmail.com</a></div></div>
+            <div class="citem reveal d2"><div class="citem-ico">📘</div><div class="citem-txt"><strong>Facebook Page</strong><a href="#" target="_blank">WRTA Professional Tax and Accountancy Services</a></div></div>
+            <div class="citem reveal d3"><div class="citem-ico">📍</div><div class="citem-txt"><strong>Location</strong><span>Pakistan</span></div></div>
+            <div class="citem reveal d4"><div class="citem-ico">🕐</div><div class="citem-txt"><strong>Office Hours</strong><span>Monday – Saturday: 9:00 AM – 6:00 PM PKT</span></div></div>
+          </div>
+        </div>
+        <div class="cform-card reveal reveal-r">
+          <h3>Send Us a Message</h3>
+          <div class="form-row">
+            <div class="fg"><label>Full Name</label><input type="text" id="fn" placeholder="Your full name"/></div>
+            <div class="fg"><label>Phone Number</label><input type="tel" placeholder="Your phone number"/></div>
+          </div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="Your email address"/></div>
+          <div class="fg"><label>Service Required</label><select><option value="">Select a service...</option><option>Tax Filing & Returns</option><option>Accounting & Bookkeeping</option><option>Business Registration</option><option>Financial Advisory</option><option>Audit & Assurance</option><option>Tax Planning & Strategy</option><option>Other</option></select></div>
+          <div class="fg"><label>Message</label><textarea placeholder="Tell us about your requirements..."></textarea></div>
+          <button class="form-btn" id="fb"><span class="form-btn-txt">Send Message ✉</span></button>
+          <div class="form-ok" id="fok">✅ Thank you! We'll be in touch within 24 hours.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="fg-grid">
+      <div>
+        <div class="fb-name">WRTA</div>
+        <div class="fb-tag">Professional Tax & Accountancy Services</div>
+        <p class="fb-desc">Your trusted partner in tax and financial solutions. Serving individuals and businesses across Pakistan with certified expertise, integrity, and dedication since 2014.</p>
+        <div class="socials">
+          <a href="mailto:wrtaprofessionaltax@gmail.com" class="sbtn" title="Email">📧</a>
+          <a href="#" class="sbtn" title="Facebook">📘</a>
+          <a href="#" class="sbtn" title="WhatsApp">💬</a>
+          <a href="#" class="sbtn" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="fcol"><h5>Services</h5><ul><li><a href="#services">Tax Filing & Returns</a></li><li><a href="#services">Accounting & Bookkeeping</a></li><li><a href="#services">Business Registration</a></li><li><a href="#services">Financial Advisory</a></li><li><a href="#services">Audit & Assurance</a></li><li><a href="#services">Tax Planning</a></li></ul></div>
+      <div class="fcol"><h5>Company</h5><ul><li><a href="#about">About Us</a></li><li><a href="#process">How It Works</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
+      <div class="fcol"><h5>Get In Touch</h5><ul><li><a href="mailto:wrtaprofessionaltax@gmail.com">wrtaprofessionaltax@gmail.com</a></li><li><a href="#contact">Free Consultation</a></li><li><a href="#contact">Book Appointment</a></li></ul><div style="margin-top:24px;padding:16px;background:rgba(214,180,89,.08);border:1px solid rgba(214,180,89,.2);border-radius:10px;"><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px;">Office Hours</div><div style="font-size:13px;color:rgba(255,255,255,.6)">Mon – Sat: 9AM – 6PM</div></div></div>
+    </div>
+    <div class="fbot">
+      <p>© 2025 WRTA Professional Tax & Accountancy Services. All rights reserved.</p>
+      <div class="fcredit">Made with <span>♥</span> for WRTA</div>
+    </div>
+  </footer>
+
+  <button class="stbtn" id="st" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script>
+    /* Cursor */
+    const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+    (function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+    document.querySelectorAll('a,button,.scard,.pill,.wcard,.tcard,.citem').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='52px';curR.style.height='52px';});
+      el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='36px';curR.style.height='36px';});
+    });
+
+    /* Navbar */
+    window.addEventListener('scroll',()=>{
+      document.getElementById('nav').classList.toggle('scrolled',scrollY>60);
+      document.getElementById('st').classList.toggle('show',scrollY>500);
+    });
+
+    /* Mobile menu */
+    const ham=document.getElementById('ham'),nm=document.getElementById('nm');
+    ham.addEventListener('click',()=>{ham.classList.toggle('open');nm.classList.toggle('open');});
+    nm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ham.classList.remove('open');nm.classList.remove('open');}));
+
+    /* Scroll Reveal */
+    const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.1});
+    document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+    /* Counter */
+    const cObs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(!e.isIntersecting)return;
+        const el=e.target,target=+el.dataset.count,sfx=el.dataset.sfx||'';
+        let start=0,t=null;
+        const step=ts=>{if(!t)t=ts;const p=Math.min((ts-t)/1600,1),v=Math.floor((1-Math.pow(1-p,3))*target);el.textContent=v+sfx;if(p<1)requestAnimationFrame(step);};
+        requestAnimationFrame(step);
+        cObs.unobserve(el);
+      });
+    },{threshold:.5});
+    document.querySelectorAll('[data-count]').forEach(el=>cObs.observe(el));
+
+    /* Form */
+    document.getElementById('fb').addEventListener('click',function(){
+      const n=document.getElementById('fn').value.trim();
+      if(!n){document.getElementById('fn').style.borderColor='#e53e3e';document.getElementById('fn').focus();return;}
+      document.getElementById('fn').style.borderColor='';
+      this.style.display='none';
+      document.getElementById('fok').style.display='block';
+      setTimeout(()=>{this.style.display='block';document.getElementById('fok').style.display='none';document.querySelectorAll('.cform-card input,.cform-card textarea').forEach(i=>i.value='');},5000);
+    });
+  </script>
+</body>
+</html>
